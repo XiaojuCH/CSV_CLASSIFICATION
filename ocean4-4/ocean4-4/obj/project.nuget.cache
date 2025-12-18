@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "+uCIb/G+mN4=",
+  "success": true,
+  "projectFilePath": "D:\\Projects_\\Qinghua_Project\\基于光学特征分类\\ocean4-4\\ocean4-4\\ocean4-4.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Xiaoju\\.nuget\\packages\\extended.wpf.toolkit\\5.0.0\\extended.wpf.toolkit.5.0.0.nupkg.sha512",
+    "C:\\Users\\Xiaoju\\.nuget\\packages\\oxyplot.core\\2.1.2\\oxyplot.core.2.1.2.nupkg.sha512",
+    "C:\\Users\\Xiaoju\\.nuget\\packages\\oxyplot.wpf\\2.1.2\\oxyplot.wpf.2.1.2.nupkg.sha512",
+    "C:\\Users\\Xiaoju\\.nuget\\packages\\oxyplot.wpf.shared\\2.1.2\\oxyplot.wpf.shared.2.1.2.nupkg.sha512"
+  ],
+  "logs": []
+}

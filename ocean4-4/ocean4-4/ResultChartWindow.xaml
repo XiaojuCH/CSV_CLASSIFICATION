@@ -1,0 +1,65 @@
+<Window x:Class="ocean4_4.ResultChartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="检测结果可视化" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" Text="一键检测结果"
+                   FontSize="20" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <!-- 主内容区域：左侧文本，右侧饼图 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：预测结果文本 -->
+            <Border Grid.Column="0" BorderBrush="#BDBDBD" BorderThickness="1"
+                    CornerRadius="5" Padding="15" Margin="0,0,10,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="ResultTextBlock"
+                               FontFamily="Consolas"
+                               FontSize="13"
+                               TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </Border>
+
+            <!-- 右侧：饼图 -->
+            <Border Grid.Column="1" BorderBrush="#BDBDBD" BorderThickness="1"
+                    CornerRadius="5" Padding="10" Margin="10,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 样本选择器 -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal"
+                                HorizontalAlignment="Center" Margin="0,0,0,10">
+                        <TextBlock Text="选择样本:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="SampleSelector" Width="150"
+                                  SelectionChanged="SampleSelector_SelectionChanged"/>
+                    </StackPanel>
+
+                    <!-- 饼图 -->
+                    <oxy:PlotView Grid.Row="1" x:Name="PieChartView"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 关闭按钮 -->
+        <Button Grid.Row="2" Content="关闭" Width="100" Height="35"
+                Margin="0,20,0,0" Click="CloseButton_Click"
+                FontSize="14"/>
+    </Grid>
+</Window>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="ocean4_4.OtherForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:local="clr-namespace:ocean4_4"
+        mc:Ignorable="d"
+        Title="外设测试" Height="450" Width="550"
+        WindowStartupLocation="CenterScreen">
+    <TabControl>
+        <!-- DAC Tab -->
+        <TabItem Header="DAC">
+            <Grid>
+                <GroupBox Header="DAC" Width="400" Height="100"
+                          HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" Content="DAC:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <xctk:IntegerUpDown Grid.Column="1" x:Name="txt_DAC"
+                                            Value="0" Height="24"
+                                            Minimum="0" Maximum="65535"
+                                            Increment="1"
+                                            TextAlignment="Right"
+                                            VerticalAlignment="Center"/>
+                        <Button Grid.Column="2" x:Name="btn_DAC_W" Content="W"
+                                Width="40" Height="24" Margin="10,0,5,0"
+                                VerticalAlignment="Center" Click="btn_DAC_W_Click"/>
+                        <Button Grid.Column="3" x:Name="btn_DAC_R" Content="R"
+                                Width="40" Height="24"
+                                VerticalAlignment="Center" Click="btn_DAC_R_Click"/>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+        </TabItem>
+
+        <!-- PWM Tab -->
+        <TabItem Header="PWM">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid Margin="20">
+                    <GroupBox Header="IO输出PWM" Width="480" VerticalAlignment="Top">
+                        <Grid Margin="10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="32"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="50"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Header -->
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Period"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Width"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                            <!-- PWM 0 -->
+                            <Label Grid.Row="1" Grid.Column="0" Content="PWM_0:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="1" Grid.Column="1" x:Name="txt_PWM_P0"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="1" Grid.Column="2" x:Name="txt_PWM_W0"
+                                                Value="10" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="1" Grid.Column="3" x:Name="btn_PWM_W0" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W0_Click"/>
+                            <Button Grid.Row="1" Grid.Column="4" x:Name="btn_PWM_R0" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 1 -->
+                            <Label Grid.Row="2" Grid.Column="0" Content="PWM_1:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="2" Grid.Column="1" x:Name="txt_PWM_P1"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="2" Grid.Column="2" x:Name="txt_PWM_W1"
+                                                Value="20" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="2" Grid.Column="3" x:Name="btn_PWM_W1" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W1_Click"/>
+                            <Button Grid.Row="2" Grid.Column="4" x:Name="btn_PWM_R1" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 2 -->
+                            <Label Grid.Row="3" Grid.Column="0" Content="PWM_2:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="3" Grid.Column="1" x:Name="txt_PWM_P2"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="3" Grid.Column="2" x:Name="txt_PWM_W2"
+                                                Value="30" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="3" Grid.Column="3" x:Name="btn_PWM_W2" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W2_Click"/>
+                            <Button Grid.Row="3" Grid.Column="4" x:Name="btn_PWM_R2" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 3 -->
+                            <Label Grid.Row="4" Grid.Column="0" Content="PWM_3:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="4" Grid.Column="1" x:Name="txt_PWM_P3"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="4" Grid.Column="2" x:Name="txt_PWM_W3"
+                                                Value="40" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="4" Grid.Column="3" x:Name="btn_PWM_W3" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W3_Click"/>
+                            <Button Grid.Row="4" Grid.Column="4" x:Name="btn_PWM_R3" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 4 -->
+                            <Label Grid.Row="5" Grid.Column="0" Content="PWM_4:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="5" Grid.Column="1" x:Name="txt_PWM_P4"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="5" Grid.Column="2" x:Name="txt_PWM_W4"
+                                                Value="50" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="5" Grid.Column="3" x:Name="btn_PWM_W4" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W4_Click"/>
+                            <Button Grid.Row="5" Grid.Column="4" x:Name="btn_PWM_R4" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 5 -->
+                            <Label Grid.Row="6" Grid.Column="0" Content="PWM_5:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="6" Grid.Column="1" x:Name="txt_PWM_P5"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="6" Grid.Column="2" x:Name="txt_PWM_W5"
+                                                Value="60" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="6" Grid.Column="3" x:Name="btn_PWM_W5" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W5_Click"/>
+                            <Button Grid.Row="6" Grid.Column="4" x:Name="btn_PWM_R5" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 6 -->
+                            <Label Grid.Row="7" Grid.Column="0" Content="PWM_6:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="7" Grid.Column="1" x:Name="txt_PWM_P6"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="7" Grid.Column="2" x:Name="txt_PWM_W6"
+                                                Value="70" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="7" Grid.Column="3" x:Name="btn_PWM_W6" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W6_Click"/>
+                            <Button Grid.Row="7" Grid.Column="4" x:Name="btn_PWM_R6" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+
+                            <!-- PWM 7 -->
+                            <Label Grid.Row="8" Grid.Column="0" Content="PWM_7:" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="8" Grid.Column="1" x:Name="txt_PWM_P7"
+                                                Value="100" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <xctk:IntegerUpDown Grid.Row="8" Grid.Column="2" x:Name="txt_PWM_W7"
+                                                Value="80" Height="24" Margin="5,0"
+                                                Minimum="0" Maximum="999999"
+                                                Increment="1" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Button Grid.Row="8" Grid.Column="3" x:Name="btn_PWM_W7" Content="W"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="btn_PWM_W7_Click"/>
+                            <Button Grid.Row="8" Grid.Column="4" x:Name="btn_PWM_R7" Content="R"
+                                    Width="40" Height="24" VerticalAlignment="Center" Click="Btn_PWM_R0_Click"/>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- RS232 Tab -->
+        <TabItem Header="RS232">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBox x:Name="txt_Rs232_Rx" Grid.Row="0" Margin="5"
+                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         IsReadOnly="True" FontFamily="Consolas"/>
+
+                <Grid Grid.Row="1" Margin="5,10,5,5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txt_Rs232_Tx" Grid.Row="0" Grid.Column="0"
+                             Margin="0,0,10,0"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             Text="01 23 45 67 89 AB CD EF"/>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
+                        <Button x:Name="btn_Rs232_RxClr" Content="清除接收"
+                                Width="90" Height="25" Margin="0,0,0,5"
+                                Click="btn_Rs232_RxClr_Click"/>
+                        <Button x:Name="btn_Rs232_TxClr" Content="清除发送"
+                                Width="90" Height="25" Margin="0,0,0,5"
+                                Click="btn_Rs232_TxClr_Click"/>
+                        <Button x:Name="btn_Rs232_Tx" Content="发送"
+                                Width="90" Height="25" Margin="0,0,0,5"
+                                Click="btn_Rs232_Tx_Click"/>
+                    </StackPanel>
+
+                    
+                </Grid>
+            </Grid>
+        </TabItem>
+
+        <!-- RS485 Tab -->
+        <TabItem Header="RS485">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBox x:Name="txt_Rs485_Rx" Grid.Row="0" Margin="5"
+                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         IsReadOnly="True" FontFamily="Consolas"/>
+
+                <Grid Grid.Row="1" Margin="5,10,5,5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txt_Rs485_Tx" Grid.Row="0" Grid.Column="0"
+                             Margin="0,0,10,0"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             Text="01 23 45 67 89 AB CD EF"/>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
+                        <Button x:Name="btn_Rs485_RxClr" Content="清除接收"
+                                Width="90" Height="25" Margin="0,0,0,5"
+                                Click="btn_Rs485_RxClr_Click"/>
+                        <Button x:Name="btn_Rs485_TxClr" Content="清除发送"
+                                Width="90" Height="25" Margin="0,0,0,5"
+                                Click="btn_Rs485_TxClr_Click"/>
+                        <Button x:Name="btn_Rs485_Tx" Content="发送" 
+                                Width="90" Height="25" Margin="0,0,0,5"
+                                Click="btn_Rs485_Tx_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>
